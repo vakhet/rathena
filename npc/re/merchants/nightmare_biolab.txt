@@ -13,6 +13,7 @@
 //===== Changelogs: ==========================================
 //= 1.0 First version. [Capuche]
 //= 1.1 Added some missing warp points and lore pieces [akaineko]
+//= 1.2 Added the new enchant and update the enchant rates [Haydrich]
 //============================================================
 
 // Item Functions
@@ -21,105 +22,108 @@ function	script	F_Pieces_Of_Sentiment	{	// 22687
 	if (strcharinfo(3) == "lhz_dun_n")// usage forbidden on the same map
 		return;
 	specialeffect2 EF_HIT4;
-	.@r = rand(18);
-	if (.@r == 0)
-		warp "lhz_dun_n",40,212;
-	else if (.@r == 1)
-		warp "lhz_dun_n",87,84;
-	else if (.@r == 2)
+	.@r = rand(1,23);
+	if (.@r == 1)
 		warp "lhz_dun_n",140,89;
-	else if (.@r == 3)
-		warp "lhz_dun_n",162,252;
-	else if (.@r == 4)
-		warp "lhz_dun_n",201,101;
-	else if (.@r == 5)
-		warp "lhz_dun_n",34,70;
-	else if (.@r == 6)
+	else if (.@r == 2)
 		warp "lhz_dun_n",75,138;
+	else if (.@r == 3)
+		warp "lhz_dun_n",198,151;
+	else if (.@r == 4)
+		warp "lhz_dun_n",200,189;
+	else if (.@r == 5)
+		warp "lhz_dun_n",87,84;
+	else if (.@r == 6)
+		warp "lhz_dun_n",201,101;
 	else if (.@r == 7)
-		warp "lhz_dun_n",78,189;
-	else if (.@r == 8)
-		warp "lhz_dun_n",28,140;
-	else if (.@r == 9)
-		warp "lhz_dun_n",240,64;
-	else if (.@r == 10)
-		warp "lhz_dun_n",140,39;
-	else if (.@r == 11)
-		warp "lhz_dun_n",140,191;
-	else if (.@r == 12)
-		warp "lhz_dun_n",124,138;
-	else if (.@r == 13)
-		warp "lhz_dun_n",131,235;
-	else if (.@r == 14)
-		warp "lhz_dun_n",140,114;
-	else if (.@r == 15)
-		warp "lhz_dun_n",99,106;
-	else if (.@r == 16)
-		warp "lhz_dun_n",115,253;
-	else
 		warp "lhz_dun_n",230,138;
+	else if (.@r == 8)
+		warp "lhz_dun_n",239,220;
+	else if (.@r == 9)
+		warp "lhz_dun_n",162,252;
+	else if (.@r == 10)
+		warp "lhz_dun_n",99,106;
+	else if (.@r == 11)
+		warp "lhz_dun_n",40,212;
+	else if (.@r == 12)
+		warp "lhz_dun_n",140,191;
+	else if (.@r == 13)
+		warp "lhz_dun_n",164,77;
+	else if (.@r == 14)
+		warp "lhz_dun_n",124,138;
+	else if (.@r == 15)
+		warp "lhz_dun_n",28,140;
+	else if (.@r == 16)
+		warp "lhz_dun_n",78,189;
+	else if (.@r == 17)
+		warp "lhz_dun_n",137,262;
+	else if (.@r == 18)
+		warp "lhz_dun_n",115,253;
+	else if (.@r == 19)
+		warp "lhz_dun_n",140,39;
+	else if (.@r == 20)
+		warp "lhz_dun_n",240,64;
+	else if (.@r == 21)
+		warp "lhz_dun_n",131,235;
+	else if (.@r == 22)
+		warp "lhz_dun_n",34,70;
+	else
+		warp "lhz_dun_n",176,202;
 	delitem 22687,1;
 	return;
 }
 
-function	script	F_Cursed_Crystal	{	// 23080
-	// custom rates
-	.@r = rand(500);
-	if (.@r < 10)		getitem 23016,100;// Cursed_Fragment
-	else if (.@r < 352)	getitem 23016,200;// Cursed_Fragment
-	else if (.@r < 469)	getitem 23016,300;// Cursed_Fragment
-	else if (.@r < 498)	getitem 23016,400;// Cursed_Fragment
-	else				getitem 23016,500;// Cursed_Fragment
-	return;
-}
-
 function	script	F_Cursed_Fragment	{	// 23016
-	// custom rates
-	.@r = rand(981);
-	if (.@r < 166) {
-		if (rand(2) == 0)
-			showscript "Please... stay with me...";
-		else
-			showscript "Stay... here with me...";
-		sleep2 200;
-		warp "Random",0,0;
+	.@r = rand(1,12);
+	if (.@r == 1) {
+		showscript "I will never forgive you...!";
+		sc_start SC_ATKPOTION,600000,50;
+		sc_start SC_MATKPOTION,600000,50;
 	}
-	else if (.@r < 231)	{
-		showscript "It's so cold in here...";
-		sc_start SC_FREEZE,8000,0;
-	}
-	else if (.@r < 304) {
-		showscript "I'm sorry... I will leave now... thank you...";
-		getitem 6820,1;// Energy_Fragment
-	}
-	else if (.@r < 317)
-		sc_start SC_CONFUSION,3000,0;
-	else if (.@r < 328) {
+	else if (.@r == 2) {
 		showscript "Somebody please help me...";
-		sc_start SC_CURSE,3000,0;
+		sc_start SC_CURSE,10000,0;
 	}
-	else if (.@r < 408) {
+	else if (.@r == 3) {
+		showscript "Stop it... It hurts...";
+		sc_start SC_BLEEDING,5000,0;
+	}
+	else if (.@r == 4) {
+		showscript "It's so cold in here...";
+		sc_start SC_FREEZE,5000,0;
+	}
+	else if (.@r == 5) {
+		showscript "Please... Stay with me...";
+		itemskill "AL_TELEPORT",1;
+	}
+	else if (.@r == 6) {
+		showscript "Stay... here with me...";
+		itemskill "AL_TELEPORT",1;
+	}
+	else if (.@r == 7) {
+		showscript "You shouldn't have come here...";
+		sc_start SC_STUN,5000,0;
+	}
+	else if (.@r == 8) {
+		showscript "Hello... Is anyone there...?";
+		sc_start SC_BLIND,5000,0;
+	}
+	else if (.@r == 9) {
+		showscript "I am so scared....scared....";
+		sc_start SC_CONFUSION,10000,0;
+	}
+	else if (.@r == 10) {
 		showscript "Dear Odin...";
 		sc_start SC_ASSUMPTIO,100000,5;
 		specialeffect2 EF_ASSUMPTIO;
 	}
-	else if (.@r < 496) {
-		showscript "I will never forgive you...!";
-		sc_start SC_ATKPOTION,600000,10;
-		sc_start SC_MATKPOTION,600000,10;
+	else if (.@r == 11) {
+		showscript "Wake up!";
+		percentheal 0,20;
 	}
 	else {
-		.@rand = rand(5);
-		if (.@rand == 0)
-			showscript "Wake up!";
-		else if (.@rand == 1)
-			showscript "Stop it... It hurts...";
-		else if (.@rand == 2)
-			showscript "I'm so scared... scared...";
-		else if (.@rand == 3)
-			showscript "You shouldn't have come here...";
-		else
-			showscript "Hello... Is anyone there... ?";
+		showscript "I am sorry... I will leave now... thank you...";
+		getitem 6820,1;// Energy_Fragment
 	}
 	return;
 }
@@ -129,7 +133,30 @@ function	script	F_Cursed_Fragment	{	// 23016
 lighthalzen,321,218,4	script	Ohno Tohiro#1	4_M_RASWORD,{
 	disable_items;
 	mes "[Ohno Tohiro]";
-	mes "I was asked to collect some kind of research charts...";
+	.@r = rand(1,10);
+	if (.@r < 6)
+		mes "I was asked to collect some kind of research charts...";
+	else if (.@r < 7) {
+		mes "- I hear somebody talking - - remote communication -";
+		next;
+		mes "[Ohno Tohiro]";
+		mes "Yes... everything is proceeding smoothly.";
+		mes "The status of the report collection is okay.";
+		mes "Yes, sir.";
+		next;
+		mes "[Ohno Tohiro]";
+		mes "I'll immediately report the information related to the laboratory as a top priority.";
+		mes "Yes, sir...  I'll do so.";
+		next;
+		mes "[Ohno Tohiro]";
+		mes "Oh somebody has come! I'll call you again later.";
+	}
+	else {
+		mes "[Ohno Tohiro]";
+		mes "My shoulders are heavy.";
+		mes "Our long-cherished wish..";
+		mes "One by one, slowly..";
+	}
 	next;
 	mes "[Ohno Tohiro]";
 	mes "Uh...? I didn't realize someone is here already...";
@@ -185,8 +212,10 @@ lighthalzen,321,218,4	script	Ohno Tohiro#1	4_M_RASWORD,{
 			mes "Alright. Now that I received the Zeny, I'll open the crevice.";
 			mes "I hope you can come back alive!...";
 			next;
-			Zeny = Zeny - 100000;
-			warp "lhz_dun_n",100,202;
+			if (Zeny >= 100000) {
+				Zeny -= 100000;
+				warp "lhz_dun_n",100,202;
+			}
 			end;
 		case 4:
 			mes "[Ohno Tohiro]";
@@ -220,7 +249,7 @@ lighthalzen,321,218,4	script	Ohno Tohiro#1	4_M_RASWORD,{
 			mes "I'll send you to the crevice as promised.";
 			mes "I want you alive. See you again!";
 			next;
-			delitem 7347,10;// Research Chart
+			delitem 7347,10;// Lab_Staff_Record
 			warp "lhz_dun_n",100,202;
 			end;
 		}
@@ -348,10 +377,13 @@ lighthalzen,320,204,3	script	A kid with black finger	4_F_04,{
 lighthalzen,327,216,3	script	Crevice#1	4_CRACK,{
 	end;
 OnInit:
-	while(true) {
-		sleep 6000;
-		specialeffect EF_AGIUP3;
-	}
+	initnpctimer;
+	end;
+OnTimer5000:
+	specialeffect EF_AGIUP3;
+	end;
+OnTimer6000:
+	initnpctimer;
 	end;
 }
 
@@ -363,12 +395,14 @@ lhz_dun_n,96,203,3	script	Dungeon gateway#1	4_CRACK,{
 	}
 	warp "lighthalzen",310,228;
 	end;
-
 OnInit:
-	while(true) {
-		sleep 6000;
-		specialeffect EF_AGIUP3;
-	}
+	initnpctimer;
+	end;
+OnTimer5000:
+	specialeffect EF_AGIUP3;
+	end;
+OnTimer6000:
+	initnpctimer;
 	end;
 }
 
@@ -646,10 +680,11 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 			case 29091:	// ArchLine1Lv
 			case 29101:	// Steel1Lv
 			case 29111:	// Mercy1Lv
+			case 29706:	// Tenacity1Lv
 				mes "Kr... he... he... You are... lucky... I wish... you all the success!... Only then... will you come and visit me... with more grudges... I suppose...";
 				.@requirement = 20;
 				.@enchant_level = 1;
-				.@enchant_rate = 80;
+				.@enchant_rate = 70;
 				break;
 			case 29062:	// Ambition2Lv
 			case 29072:	// Tab2Lv
@@ -657,10 +692,11 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 			case 29092:	// ArchLine2Lv
 			case 29102:	// Steel2Lv
 			case 29112:	// Mercy2Lv
+			case 29707:	// Tenacity2Lv
 				mes "3rd... level... reinforcement?... If you succeed... you will... gain... much stronger powers... but if you fail... you'll lose the powers... that you've gathered... so far...";
 				.@requirement = 40;
 				.@enchant_level = 2;
-				.@enchant_rate = 70;
+				.@enchant_rate = 50;
 				break;
 			case 29063:	// Ambition3Lv
 			case 29073:	// Tab3Lv
@@ -668,10 +704,11 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 			case 29093:	// ArchLine3Lv
 			case 29103:	// Steel3Lv
 			case 29113:	// Mercy3Lv
+			case 29708:	// Tenacity3Lv
 				mes "4th... level... reinforcement?... If you succeed... you will... gain... much stronger powers... but if you fail... you'll lose the powers... that you've gathered... so far...";
 				.@requirement = 50;
 				.@enchant_level = 3;
-				.@enchant_rate = 50;
+				.@enchant_rate = 35;
 				break;
 			case 29064:	// Ambition4Lv
 			case 29074:	// Tab4Lv
@@ -679,10 +716,11 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 			case 29094:	// ArchLine4Lv
 			case 29104:	// Steel4Lv
 			case 29114:	// Mercy4Lv
+			case 29709:	// Tenacity4Lv
 				mes "5th... level... reinforcement?... Are you... ready... to control... such huge... powers?... but if you fail... the result will be... worth... seeing...";
 				.@requirement = 70;
 				.@enchant_level = 4;
-				.@enchant_rate = 20;
+				.@enchant_rate = 25;
 				break;
 			case 29065:	// Ambition5Lv
 			case 29075:	// Tab5Lv
@@ -690,10 +728,11 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 			case 29095:	// ArchLine5Lv
 			case 29105:	// Steel5Lv
 			case 29115:	// Mercy5Lv
+			case 29710:	// Tenacity5Lv
 				mes "6th... level... reinforcement?... Are you... ready... to control... such huge... powers?... but if you fail... the result will be... worth... seeing...";
 				.@requirement = 100;
 				.@enchant_level = 5;
-				.@enchant_rate = 20;	// unknown rates
+				.@enchant_rate = 18;
 				break;
 			case 29066:	// Ambition6Lv
 			case 29076:	// Tab6Lv
@@ -701,11 +740,12 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 			case 29096:	// ArchLine6Lv
 			case 29106:	// Steel6Lv
 			case 29116:	// Mercy6Lv
+			case 29711:	// Tenacity6Lv
 				// custom text
 				mes "7th... level... reinforcement?... Are you... ready... to control... such huge... powers?... but if you fail... the result will be... worth... seeing...";
 				.@requirement = 150;
 				.@enchant_level = 6;
-				.@enchant_rate = 20;	// unknown rates
+				.@enchant_rate = 13;
 				break;
 			case 29067:	// Ambition7Lv
 			case 29077:	// Tab7Lv
@@ -713,11 +753,12 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 			case 29097:	// ArchLine7Lv
 			case 29107:	// Steel7Lv
 			case 29117:	// Mercy7Lv
+			case 29712:	// Tenacity7Lv
 				// custom text
 				mes "8th... level... reinforcement?... Are you... ready... to control... such huge... powers?... but if you fail... the result will be... worth... seeing...";
 				.@requirement = 250;
 				.@enchant_level = 7;
-				.@enchant_rate = 20;	// unknown rates
+				.@enchant_rate = 9;
 				break;
 			case 29068:	// Ambition8Lv
 			case 29078:	// Tab8Lv
@@ -725,11 +766,12 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 			case 29098:	// ArchLine8Lv
 			case 29108:	// Steel8Lv
 			case 29118:	// Mercy8Lv
+			case 29713:	// Tenacity8Lv
 				// custom text
 				mes "9th... level... reinforcement?... Are you... ready... to control... such huge... powers?... but if you fail... the result will be... worth... seeing...";
 				.@requirement = 500;
 				.@enchant_level = 8;
-				.@enchant_rate = 20;	// unknown rates
+				.@enchant_rate = 6;
 				break;
 			case 29069:	// Ambition9Lv
 			case 29079:	// Tab9Lv
@@ -737,11 +779,12 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 			case 29099:	// ArchLine9Lv
 			case 29109:	// Steel9Lv
 			case 29119:	// Mercy9Lv
+			case 29714:	// Tenacity9Lv
 				// custom text
 				mes "10th... level... reinforcement?... Are you... ready... to control... such huge... powers?... but if you fail... the result will be... worth... seeing...";
 				.@requirement = 1000;
 				.@enchant_level = 9;
-				.@enchant_rate = 20;	// unknown rates
+				.@enchant_rate = 4;
 				break;
 			case 29070:	// Ambition10Lv
 			case 29080:	// Tab10Lv
@@ -749,6 +792,7 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 			case 29100:	// ArchLine10Lv
 			case 29110:	// Steel10Lv
 			case 29120:	// Mercy10Lv
+			case 29715:	// Tenacity10Lv
 				// custom text
 			default:
 				mes "Krr hehe... It's impossible... to reinforce... this power... The only way left is... to reset...";
@@ -844,6 +888,7 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 				4744,	// Vitality5
 				4753,	// Luck4
 				4754,	// Luck5
+				29706,	// Tenacity1Lv
 				29061,	// Ambition1Lv
 				29071,	// Tab1Lv
 				29081,	// Expect1Lv
@@ -860,7 +905,7 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 				.@level_dt = -1;
 			.@enchant_level += .@level_dt;
 			.@card[1] += .@level_dt;
-			if (.@card[1] < 29061 || .@card[1] > 29120) {
+			if ((.@card[1] < 29061 || .@card[1] > 29120) && (.@card[1] < 29706 || .@card[1] > 29715)) {
 				mes "[Wandering Mind]";
 				mes "Something bad happened.";
 				close;
@@ -1040,6 +1085,12 @@ lhz_dun_n,143,269,4	script	Victimized Soul's Mind#1	4_M_DEATH2,{
 	mes "If you... bring... one... I'll restore... it... to energy... pieces...";
 	while(true) {
 		next;
+		if (checkweight(2677,5) == 0) {
+			mes "[Victimized Soul's Mind]";
+			mes "Your backpack..";
+			mes "is filled...";
+			close;
+		}
 		if (select( "Hand over the weapon.", "End the conversation." ) == 2) {
 			mes "[Victimized Soul's Mind]";
 			mes "...You... will... find me... again...";
@@ -1125,7 +1176,7 @@ S_Exchange:
 	.@menu$ = "Go back to previous menu.:";
 	for ( .@i = 0; .@i < .@size; .@i++ ) {
 		if (countitem(getarg(.@i)) < 1)
-			.@menu$ += "^777777Not enough " + getitemname(getarg(.@i)) + ".^000000:";
+			.@menu$ += "^999999Not enough " + getitemname(getarg(.@i)) + ".^000000:";
 		else
 			.@menu$ += "You have " + getitemname(getarg(.@i)) + ".:";
 	}
@@ -1143,7 +1194,8 @@ S_Exchange:
 			next;
 			return;
 		}
-		progressbar "000000",5;
+		donpcevent strnpcinfo(0) + "::OnBar";
+		sleep2 5000;
 		specialeffect EF_BLACKBODY;
 		specialeffect EF_GUMGANG4;
 		specialeffect EF_DARKCASTING2;
@@ -1152,7 +1204,14 @@ S_Exchange:
 		specialeffect2 EF_POISONSMOKE;
 		specialeffect2 EF_NPC_BURNT;
 		delitem getarg(.@s),1;
-		getitem 6820, rand(1,3);// Energy Fragment
+		.@r = rand(100);
+		if (.@r < 70)
+			.@amount = 1;
+		else if (.@r < 90)
+			.@amount = 2;
+		else
+			.@amount = 3;
+		getitem 6820, .@amount;// Energy Fragment
 		mes "[Victimized Soul's Mind]";
 		mes "I have made... Energy... Fragment... by restoring ^006400" + getitemname(getarg(.@s)) + "^000000...";
 		next;
@@ -1163,6 +1222,10 @@ S_Exchange:
 	mes "Do you have... any other business... with me?...";
 	next;
 	return;
+
+OnBar:
+	progressbar_npc "000000",5;
+	end;
 }
 
 lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
@@ -1226,6 +1289,12 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 		getitemname(18983),	// Old_Protect_Of_Crown
 		getitemname(20749);	// Cloak of the Fallen Soldier[1]
 	while(true) {
+		if (checkweight(2677,5) == 0) {
+			mes "[Sorrowful Soul's Mind]";
+			mes "Your backpack..";
+			mes "is filled...";
+			close;
+		}
 		if (select( "Hand over the soul.", "End the conversation." ) == 2) {
 			mes "[Sorrowful Soul's Mind]";
 			mes "...I wish... you... can come back... to me again...";
@@ -1646,7 +1715,7 @@ lhz_dun_n,75,121,0	script	#Alphoccio_Basil_A1	HIDDEN_WARP_NPC,3,3,{
 	end;
 OnTouch:
 	specialeffect EF_BAT2;
-	disablenpc strnpcinfo(0);
+	disablenpc();
 	initnpctimer;
 	end;
 OnTimer1000:
@@ -1705,7 +1774,7 @@ OnTimer1000:
 		.@talker_name$ = "#lhz_dun_talk_A18";
 		switch (rand(4)) {
 			case 0:  .@msg$ = "Nobody around... What is..."; break;
-			case 1:  .@msg$ = "My... survival... and escape... analyzis results..."; break;
+			case 1:  .@msg$ = "My... survival... and escape... analysis results..."; break;
 			case 2:	 .@msg$ = "Where... what... No, no... Never..."; break;
 			default: .@msg$ = "I wanna get out of here as soon as possible..."; break;
 		}
@@ -1906,7 +1975,7 @@ OnTimer1000:
 	end;
 OnTimer40000:
 	stopnpctimer;
-	enablenpc strnpcinfo(0);
+	enablenpc();
 	end;
 }
 
